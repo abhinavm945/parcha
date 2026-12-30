@@ -13,6 +13,17 @@ export function SafetyAlerts({ safety, onToggleResolveAlert }: SafetyAlertsProps
   const hasWarnings = safety.warnings.length > 0;
   const hasMissing = safety.missingFields.length > 0;
 
+  if (!safety.canApprove && !hasBlockers && !hasWarnings && !hasMissing) {
+    return (
+      <div className="glass-card flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs text-slate-600">
+        <ShieldCheck className="h-4 w-4 shrink-0 text-slate-400" />
+        <span>
+          Empty encounter — select a Demo Scenario, paste a transcript, or record audio to begin.
+        </span>
+      </div>
+    );
+  }
+
   if (!hasBlockers && !hasWarnings && !hasMissing) {
     return (
       <div className="flex items-center gap-2 rounded-2xl border border-emerald-200/80 bg-emerald-50/75 px-4 py-2.5 text-xs text-emerald-900 shadow-xs backdrop-blur-md">

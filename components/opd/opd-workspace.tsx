@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import type { DemoCase } from "@/data/demo-cases";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { DEMO_CASES, type DemoCase } from "@/data/demo-cases";
 import type {
   ClinicalEncounter,
   ClinicProtocol,
@@ -117,6 +117,8 @@ export function OpdWorkspace() {
   const [highlightedQuote, setHighlightedQuote] = useState<string | null>(null);
 
   const [protocols, setProtocols] = useState<ClinicProtocol[]>(STARTER_PROTOCOLS);
+  const extractAbortRef = useRef<AbortController | null>(null);
+  const requestSeqRef = useRef(0);
 
   useEffect(() => {
     try {
@@ -159,14 +161,25 @@ export function OpdWorkspace() {
     demoCaseId?: string;
   }) {
     if (!opts.text.trim()) return;
-    setExtracting(true);
-    setExtractError(null);
+
+    // Abort any previous in-flight extraction and clear stale Rx immediately
+    extractAbortRef.current?.abort();
+    const controller = new AbortController();
+    extractAbortRef.current = controller;
+    const seq = ++requestSeqRef.current;
+
+    setEncounter(EMPTY_ENCOUNTER);
+    setResolvedAlertCodes([]);
     setIsApproved(false);
+    setExtractionMeta(null);
+    setExtractError(null);
+    setExtracting(true);
 
     try {
       const res = await fetch("/api/extract", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
           transcript: opts.text,
           segments: opts.segs,
@@ -180,6 +193,8 @@ export function OpdWorkspace() {
       if (!res.ok) {
         throw new Error(data.error || "Clinical extraction failed.");
       }
+
+      if (seq !== requestSeqRef.current) return;
 
       setEncounter(data.encounter);
       setResolvedAlertCodes([]);
@@ -222,11 +237,32 @@ export function OpdWorkspace() {
 
       setRightTab("parcha");
     } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") {
+        return;
+      }
+      if (seq !== requestSeqRef.current) return;
+
+      // Offline/transient fallback for built-in demo scenarios so stale Rx never persists
+      const localDemo = opts.demoCaseId
+        ? DEMO_CASES.find((d) => d.id === opts.demoCaseId)
+        : undefined;
+      if (localDemo) {
+        setEncounter(enforceMedicationFirewall(localDemo.fallbackEncounter));
+        setExtractionMeta({
+          model: "synthetic-demo-local",
+          rejectedCount: 0,
+        });
+        setRightTab("parcha");
+        return;
+      }
+
       setExtractError(
         err instanceof Error ? err.message : "Failed to extract clinical draft."
       );
     } finally {
-      setExtracting(false);
+      if (seq === requestSeqRef.current) {
+        setExtracting(false);
+      }
     }
   }
 
@@ -528,29 +564,29 @@ export function OpdWorkspace() {
                 <button
                   type="button"
                   onClick={() => setRightTab("parcha")}
-                  className={`truncate rounded-xl px-2 py-1.5 text-center font-semibold transition sm:px-3.5 ${
+                  className={`whitespace-nowrap rounded-xl px-2 py-1.5 text-center font-semibold transition sm:px-3.5 ${
                     rightTab === "parcha"
                       ? "bg-white/95 text-teal-800 shadow-sm"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  Doctor Parcha (Rx)
+                  Doctor Rx
                 </button>
                 <button
                   type="button"
                   onClick={() => setRightTab("patient")}
-                  className={`truncate rounded-xl px-2 py-1.5 text-center font-semibold transition sm:px-3.5 ${
+                  className={`whitespace-nowrap rounded-xl px-2 py-1.5 text-center font-semibold transition sm:px-3.5 ${
                     rightTab === "patient"
                       ? "bg-white/95 text-teal-800 shadow-sm"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  Patient Slip (HI/EN)
+                  Patient Slip
                 </button>
                 <button
                   type="button"
                   onClick={() => setRightTab("protocols")}
-                  className={`truncate rounded-xl px-2 py-1.5 text-center font-semibold transition sm:px-3.5 ${
+                  className={`whitespace-nowrap rounded-xl px-2 py-1.5 text-center font-semibold transition sm:px-3.5 ${
                     rightTab === "protocols"
                       ? "bg-white/95 text-teal-800 shadow-sm"
                       : "text-slate-600 hover:text-slate-900"

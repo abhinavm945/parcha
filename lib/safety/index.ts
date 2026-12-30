@@ -148,13 +148,18 @@ export function evaluateSafety(
 
   const hasUnresolvedBlockers = blockers.some((b) => !b.resolved);
   const hasMissingFields = missingFieldsSummary.length > 0;
+  const hasActionableContent =
+    safeEncounter.newPrescriptions.length > 0 ||
+    safeEncounter.investigations.length > 0 ||
+    safeEncounter.followUp.length > 0 ||
+    safeEncounter.chiefComplaints.length > 0;
 
   return {
     blockers,
     warnings,
     missingFields: missingFieldsSummary,
     requiresDoctorApproval: true,
-    canApprove: !hasUnresolvedBlockers && !hasMissingFields,
+    canApprove: hasActionableContent && !hasUnresolvedBlockers && !hasMissingFields,
   };
 }
 

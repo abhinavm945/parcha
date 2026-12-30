@@ -158,8 +158,8 @@ export function AudioRecorder({
             <button
               type="button"
               onClick={startRecording}
-              disabled={transcribing}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-700 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-teal-700/20 transition hover:brightness-105 disabled:opacity-50 sm:w-auto"
+              disabled={!consentChecked || transcribing}
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-700 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-teal-700/20 transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             >
               {transcribing ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />

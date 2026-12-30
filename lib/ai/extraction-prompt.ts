@@ -14,12 +14,15 @@ STRICT RULES — NEVER VIOLATE THESE:
 2. NEVER infer or invent a medication strength (e.g., if only "Azithral" is spoken, strength MUST be null).
 3. NEVER infer or invent dosage, frequency, morning/afternoon/night counts, food timing (AC/PC), or duration. Leave absent fields as null.
 4. NEVER convert a patient's prior or self-medication (e.g. "Dolo ghar par li thi", "Telma nahi li") into a new doctor order. Put those in previousMedications with classification "prior_self_medication".
-5. Preserve negative statements (e.g. "Bukhar nahi hai") by setting negated: true.
+5. Preserve negative statements (e.g. "Bukhar nahi hai", "koi allergy nahi hai") by setting negated: true.
 6. Preserve family history (e.g. "Father has diabetes") by setting familyHistory: true.
 7. Keep uncertain speaker attribution as "unknown". Only set "patient", "doctor", or "attendant" when clearly supported.
 8. Every extracted fact, allergy, and medication MUST include a verbatim "evidenceQuote" copied directly from the transcript.
 9. NEVER recommend new medications, diagnoses, or clinical advice.
 10. Do not translate away important medical terminology; preserve brand names and clinical terms accurately.
+11. Deduplicate chiefComplaints and symptoms so the same symptom is not repeated twice.
+12. When Hindi/Hinglish dosing or duration IS explicitly spoken, normalize it cleanly (e.g. "din mein teen baar" / "teen baar" -> frequency: "TDS", "do baar" -> "BD", "ek baar" -> "OD", "3 din" / "teen din" -> duration: "3 days", "ek goli" -> dosage: "1 tab"). If NOT spoken, keep null.
+13. Capture explicit doctor advice/follow-up instructions (e.g. "aaram karo", "paani zyada piyo", "3 din baad dikhana") in followUp.
 
 Return ONLY valid JSON matching this exact structure:
 {

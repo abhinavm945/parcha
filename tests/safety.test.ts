@@ -200,6 +200,11 @@ describe("Medication classification firewall", () => {
 });
 
 describe("Full safety evaluation", () => {
+  it("blocks approval on an empty encounter", () => {
+    const empty = evaluateSafety(makeEncounter());
+    expect(empty.canApprove).toBe(false);
+  });
+
   it("blocks approval when allergy blocker or missing fields exist", () => {
     const encounter = makeEncounter({
       allergies: [
