@@ -54,8 +54,8 @@ export function PatientInstructions({
             </h3>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px] sm:text-xs">
               <button
                 type="button"
                 onClick={() => setLanguage("en")}

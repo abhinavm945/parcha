@@ -372,8 +372,8 @@ export function OpdWorkspace() {
         onReset={handleReset}
       />
 
-      <main className="no-print mx-auto w-full max-w-[1440px] flex-1 px-4 py-4 sm:px-6">
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <main className="no-print mx-auto w-full max-w-[1440px] flex-1 px-3 py-3 sm:px-6 sm:py-4">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
           {/* LEFT PANEL — Capture & Transcript */}
           <section className="space-y-4 lg:col-span-5">
             <DemoCases
@@ -393,42 +393,42 @@ export function OpdWorkspace() {
 
             {/* Input Mode Tabs */}
             <div className="glass-panel rounded-2xl p-3.5">
-              <div className="mb-3 flex items-center gap-1 rounded-xl bg-slate-900/5 p-1 text-xs backdrop-blur-sm">
+              <div className="mb-3 grid grid-cols-3 gap-1 rounded-xl bg-slate-900/5 p-1 text-[11px] backdrop-blur-sm sm:text-xs">
                 <button
                   type="button"
                   onClick={() => setInputMode("mic")}
-                  className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-1.5 font-semibold transition ${
+                  className={`flex items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 font-semibold transition sm:gap-1.5 ${
                     inputMode === "mic"
                       ? "bg-white/95 text-teal-800 shadow-sm"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  <Mic className="h-3.5 w-3.5" />
-                  Live Mic
+                  <Mic className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">Live Mic</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setInputMode("paste")}
-                  className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-1.5 font-semibold transition ${
+                  className={`flex items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 font-semibold transition sm:gap-1.5 ${
                     inputMode === "paste"
                       ? "bg-white/95 text-teal-800 shadow-sm"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  <FileText className="h-3.5 w-3.5" />
-                  Paste Transcript
+                  <FileText className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">Paste</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setInputMode("shorthand")}
-                  className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-1.5 font-semibold transition ${
+                  className={`flex items-center justify-center gap-1 rounded-lg px-1.5 py-1.5 font-semibold transition sm:gap-1.5 ${
                     inputMode === "shorthand"
                       ? "bg-white/95 text-teal-800 shadow-sm"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  <NotebookPen className="h-3.5 w-3.5" />
-                  Shorthand
+                  <NotebookPen className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">Shorthand</span>
                 </button>
               </div>
 
@@ -524,11 +524,11 @@ export function OpdWorkspace() {
           {/* RIGHT PANEL — Prescription Editor, Patient Slip & Protocols */}
           <section className="space-y-4 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="glass-panel flex items-center gap-1 rounded-2xl p-1 text-xs">
+              <div className="glass-panel grid w-full grid-cols-3 gap-1 rounded-2xl p-1 text-[11px] sm:inline-flex sm:w-auto sm:text-xs">
                 <button
                   type="button"
                   onClick={() => setRightTab("parcha")}
-                  className={`rounded-xl px-3.5 py-1.5 font-semibold transition ${
+                  className={`truncate rounded-xl px-2 py-1.5 text-center font-semibold transition sm:px-3.5 ${
                     rightTab === "parcha"
                       ? "bg-white/95 text-teal-800 shadow-sm"
                       : "text-slate-600 hover:text-slate-900"
@@ -539,7 +539,7 @@ export function OpdWorkspace() {
                 <button
                   type="button"
                   onClick={() => setRightTab("patient")}
-                  className={`rounded-xl px-3.5 py-1.5 font-semibold transition ${
+                  className={`truncate rounded-xl px-2 py-1.5 text-center font-semibold transition sm:px-3.5 ${
                     rightTab === "patient"
                       ? "bg-white/95 text-teal-800 shadow-sm"
                       : "text-slate-600 hover:text-slate-900"
@@ -550,13 +550,13 @@ export function OpdWorkspace() {
                 <button
                   type="button"
                   onClick={() => setRightTab("protocols")}
-                  className={`rounded-xl px-3.5 py-1.5 font-semibold transition ${
+                  className={`truncate rounded-xl px-2 py-1.5 text-center font-semibold transition sm:px-3.5 ${
                     rightTab === "protocols"
                       ? "bg-white/95 text-teal-800 shadow-sm"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  Clinic Protocols ({protocols.length})
+                  Protocols ({protocols.length})
                 </button>
               </div>
             </div>

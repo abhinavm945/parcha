@@ -152,14 +152,14 @@ export function AudioRecorder({
         </span>
       </label>
 
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
           {!recording ? (
             <button
               type="button"
               onClick={startRecording}
               disabled={transcribing}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-700 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-teal-700/20 transition hover:brightness-105 disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-700 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-teal-700/20 transition hover:brightness-105 disabled:opacity-50 sm:w-auto"
             >
               {transcribing ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -172,7 +172,7 @@ export function AudioRecorder({
             <button
               type="button"
               onClick={stopRecording}
-              className="inline-flex animate-pulse items-center gap-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-rose-600/30 transition hover:brightness-105"
+              className="inline-flex w-full animate-pulse items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-rose-600/30 transition hover:brightness-105 sm:w-auto"
             >
               <Square className="h-3.5 w-3.5 fill-current" />
               Stop ({Math.floor(elapsedSec / 60)}:
@@ -190,7 +190,7 @@ export function AudioRecorder({
             )
           }
           disabled={recording || transcribing}
-          className="glass-input rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-slate-700"
+          className="glass-input w-full rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-slate-700 sm:w-auto"
         >
           <option value="whisper-large-v3-turbo">Groq Whisper Large v3 Turbo</option>
           <option value="whisper-large-v3">Groq Whisper Large v3 (Accuracy)</option>

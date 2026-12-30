@@ -35,7 +35,7 @@ export function SafetyAlerts({ safety, onToggleResolveAlert }: SafetyAlertsProps
               : "border-rose-300/90 bg-rose-50/85 text-rose-950 shadow-rose-500/10"
           }`}
         >
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
             <div className="flex items-start gap-2.5">
               {blocker.resolved ? (
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
@@ -60,7 +60,7 @@ export function SafetyAlerts({ safety, onToggleResolveAlert }: SafetyAlertsProps
             <button
               type="button"
               onClick={() => onToggleResolveAlert(blocker.code)}
-              className={`shrink-0 rounded-xl px-3 py-1.5 text-[11px] font-semibold shadow-xs transition ${
+              className={`w-full shrink-0 rounded-xl px-3 py-1.5 text-[11px] font-semibold shadow-xs transition sm:w-auto ${
                 blocker.resolved
                   ? "border border-slate-200 bg-white/90 text-slate-700 hover:bg-white"
                   : "bg-gradient-to-r from-rose-600 to-red-600 text-white hover:brightness-105"
@@ -81,7 +81,7 @@ export function SafetyAlerts({ safety, onToggleResolveAlert }: SafetyAlertsProps
               : "border-amber-300/80 bg-amber-50/85 text-amber-950"
           }`}
         >
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
             <div className="flex items-start gap-2.5">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
               <div>

@@ -17,31 +17,31 @@ export function PatientHeader({
 }: PatientHeaderProps) {
   return (
     <header className="no-print sticky top-0 z-30 border-b border-white/70 bg-white/70 backdrop-blur-xl shadow-[0_4px_24px_-8px_rgba(15,23,42,0.08)]">
-      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-3.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 via-teal-700 to-cyan-700 text-white shadow-md shadow-teal-700/25 ring-1 ring-white/40">
-            <Stethoscope className="h-5 w-5" />
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-2.5 px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 via-teal-700 to-cyan-700 text-white shadow-md shadow-teal-700/25 ring-1 ring-white/40 sm:h-10 sm:w-10">
+            <Stethoscope className="h-4 w-4 sm:h-5 sm:w-5" />
           </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="bg-gradient-to-r from-slate-900 via-teal-900 to-slate-800 bg-clip-text text-lg font-extrabold tracking-tight text-transparent">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <h1 className="bg-gradient-to-r from-slate-900 via-teal-900 to-slate-800 bg-clip-text text-base font-extrabold tracking-tight text-transparent sm:text-lg">
                 Parcha OPD
               </h1>
-              <span className="inline-flex items-center gap-1 rounded-full bg-teal-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-teal-800 ring-1 ring-teal-500/25 backdrop-blur-sm">
+              <span className="inline-flex items-center gap-1 rounded-full bg-teal-500/10 px-2 py-0.5 text-[10px] font-semibold text-teal-800 ring-1 ring-teal-500/25 backdrop-blur-sm sm:px-2.5 sm:text-[11px]">
                 <Sparkles className="h-2.5 w-2.5 text-teal-600" />
                 Hinglish Scribe
               </span>
-              <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-800 ring-1 ring-amber-500/25 backdrop-blur-sm">
+              <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-800 ring-1 ring-amber-500/25 backdrop-blur-sm sm:px-2.5 sm:text-[11px]">
                 Synthetic Prototype
               </span>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="truncate text-[11px] text-slate-500 sm:text-xs">
               Encounter <span className="font-mono font-semibold text-slate-700">#{patientId}</span> • {patientLabel}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {isApproved && (
             <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-500/30 backdrop-blur-sm">
               ✓ Doctor Approved

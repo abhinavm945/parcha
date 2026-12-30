@@ -555,7 +555,7 @@ export function PrescriptionEditor({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
             {encounter.newPrescriptions.length > 0 && (
               <button
                 type="button"
@@ -591,7 +591,7 @@ export function PrescriptionEditor({
               type="button"
               disabled={!safety.canApprove}
               onClick={onApprove}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-teal-600/25 transition hover:brightness-105 disabled:cursor-not-allowed disabled:from-slate-300 disabled:to-slate-300 disabled:shadow-none"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-teal-600/25 transition hover:brightness-105 disabled:cursor-not-allowed disabled:from-slate-300 disabled:to-slate-300 disabled:shadow-none sm:w-auto"
             >
               <CheckCircle2 className="h-3.5 w-3.5" />
               {isApproved ? "Re-Approve Parcha" : "Approve & Sign Parcha"}

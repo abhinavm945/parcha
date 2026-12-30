@@ -57,15 +57,15 @@ export function MedicationRow({
             : "glass-card"
       }`}
     >
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="min-w-[200px] flex-1">
-          <div className="flex items-center gap-2">
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
             <input
               type="text"
               value={order.brand ?? ""}
               placeholder="Brand name (e.g. Azithral)"
               onChange={(e) => updateField("brand", e.target.value || null)}
-              className="glass-input w-full max-w-[220px] rounded-lg px-2.5 py-1 text-sm font-bold text-slate-900 focus:outline-none"
+              className="glass-input w-full rounded-lg px-2.5 py-1 text-sm font-bold text-slate-900 focus:outline-none sm:max-w-[220px]"
             />
             {order.catalogMatched ? (
               <span className="rounded-full bg-teal-500/10 px-2 py-0.5 text-[10px] font-semibold text-teal-800 ring-1 ring-teal-500/25">
@@ -176,7 +176,7 @@ export function MedicationRow({
           />
         </div>
 
-        <div>
+        <div className="col-span-2 sm:col-span-1">
           <label className="mb-0.5 block text-[10px] font-bold uppercase tracking-wide text-slate-500">
             M - A - N
           </label>
