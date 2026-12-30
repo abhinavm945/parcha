@@ -474,6 +474,9 @@ export function OpdWorkspace() {
                     setTranscript(t);
                     setSegments(segs);
                     setActiveCaseId(null);
+                    setPreviousVisitSummary(null);
+                    setPatientId(`MIC-${Math.floor(100 + Math.random() * 900)}`);
+                    setPatientLabel("Live Mic OPD Encounter");
                     void runExtraction({
                       text: t,
                       segs,
@@ -489,7 +492,13 @@ export function OpdWorkspace() {
                     value={transcript}
                     onChange={(e) => {
                       setTranscript(e.target.value);
-                      setActiveCaseId(null);
+                      if (activeCaseId) {
+                        setActiveCaseId(null);
+                        setPreviousVisitSummary(null);
+                        setSegments([]);
+                        setPatientId("CUSTOM-OPD");
+                        setPatientLabel("Custom OPD Encounter");
+                      }
                     }}
                     placeholder={
                       inputMode === "shorthand"

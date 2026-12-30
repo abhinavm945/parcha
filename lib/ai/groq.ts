@@ -5,6 +5,7 @@ import {
   type InputMode,
   type TranscriptSegment,
 } from "./extraction-schema";
+import { normalizeRawEncounterJson } from "./normalize-encounter";
 
 const INDIAN_OPD_VOCAB_PROMPT =
   "Transcribe in Roman script Hinglish and English only (never Devanagari). Example: Subah se 101 bukhar hai, gale mein kharash, Dolo 650, Azithral, Augmentin 625, Pan-D, Combiflam, Telma, Glycomet, antibiotic time se kha lena, nebulizer, OD, BD, TDS, SOS, AC, PC.";
@@ -223,7 +224,8 @@ export async function extractWithGroqFallback(
   }
 
   const parsedJson = JSON.parse(rawText) as unknown;
-  const validated = ClinicalEncounterSchema.safeParse(parsedJson);
+  const normalized = normalizeRawEncounterJson(parsedJson);
+  const validated = ClinicalEncounterSchema.safeParse(normalized);
   if (!validated.success) {
     throw new Error(
       `Groq extracted JSON failed schema validation: ${validated.error.issues[0]?.message ?? "invalid schema"}`

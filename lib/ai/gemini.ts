@@ -4,6 +4,7 @@ import {
   type ClinicalEncounter,
   type InputMode,
 } from "./extraction-schema";
+import { normalizeRawEncounterJson } from "./normalize-encounter";
 
 export interface GeminiExtractionResult {
   encounter: ClinicalEncounter;
@@ -88,7 +89,8 @@ export async function extractWithGemini(
     throw new Error("Gemini returned invalid JSON.");
   }
 
-  const validated = ClinicalEncounterSchema.safeParse(parsedJson);
+  const normalized = normalizeRawEncounterJson(parsedJson);
+  const validated = ClinicalEncounterSchema.safeParse(normalized);
   if (!validated.success) {
     throw new Error(
       `Extracted JSON failed schema validation: ${validated.error.issues[0]?.message ?? "invalid schema"}`
