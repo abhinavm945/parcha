@@ -203,6 +203,23 @@ export function OpdWorkspace() {
         rejectedCount: data.evidenceRejectedCount ?? 0,
       });
 
+      const encCheck = data.encounter as ClinicalEncounter;
+      const totalExtracted =
+        encCheck.chiefComplaints.length +
+        encCheck.symptoms.length +
+        encCheck.vitals.length +
+        encCheck.allergies.length +
+        encCheck.previousMedications.length +
+        encCheck.newPrescriptions.length +
+        encCheck.investigations.length +
+        encCheck.followUp.length;
+
+      if (totalExtracted === 0 && opts.mode !== "demo") {
+        setExtractError(
+          "No clinical information found in this input. Please enter a valid OPD consultation or shorthand note."
+        );
+      }
+
       // Propagate proposed speaker attribution from extracted facts onto transcript segments
       const enc = data.encounter as ClinicalEncounter;
       const speakerBySegment = new Map<string, Speaker>();
@@ -492,6 +509,11 @@ export function OpdWorkspace() {
                     value={transcript}
                     onChange={(e) => {
                       setTranscript(e.target.value);
+                      setIsApproved(false);
+                      setExtractError(null);
+                      setEncounter(EMPTY_ENCOUNTER);
+                      setResolvedAlertCodes([]);
+                      setExtractionMeta(null);
                       if (activeCaseId) {
                         setActiveCaseId(null);
                         setPreviousVisitSummary(null);

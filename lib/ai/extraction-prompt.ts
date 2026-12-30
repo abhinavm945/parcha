@@ -20,9 +20,11 @@ STRICT RULES — NEVER VIOLATE THESE:
 8. Every extracted fact, allergy, and medication MUST include a verbatim "evidenceQuote" copied directly from the transcript.
 9. NEVER recommend new medications, diagnoses, or clinical advice.
 10. Do not translate away important medical terminology; preserve brand names and clinical terms accurately.
-11. Deduplicate chiefComplaints and symptoms so the same symptom is not repeated twice.
-12. When Hindi/Hinglish dosing or duration IS explicitly spoken, normalize it cleanly (e.g. "din mein teen baar" / "teen baar" -> frequency: "TDS", "do baar" -> "BD", "ek baar" -> "OD", "3 din" / "teen din" -> duration: "3 days", "ek goli" -> dosage: "1 tab"). If NOT spoken, keep null.
-13. Capture explicit doctor advice/follow-up instructions (e.g. "aaram karo", "paani zyada piyo", "3 din baad dikhana") in followUp.
+11. Deduplicate chiefComplaints and symptoms so the same symptom is NEVER listed in both arrays or repeated twice.
+12. Preserve onset/duration in chiefComplaints.value (e.g. "Kal raat se bukhar hai" -> label: "Fever", value: "Since last night"; "teen din se khansi" -> label: "Cough", value: "3 days").
+13. When Hindi/Hinglish dosing or duration IS explicitly spoken, normalize it cleanly (e.g. "din mein teen baar" / "teen baar" -> frequency: "TDS", "do baar" -> "BD", "ek baar" -> "OD", "3 din" / "teen din" -> duration: "3 days", "ek goli" -> dosage: "1 tab"). If NOT spoken, keep null.
+14. If the patient explicitly denies allergies (e.g. "koi allergy nahi hai", "no known allergies"), keep allergies: [] and add one fact to symptoms: { label: "Drug Allergy", value: "NKDA (No known allergies)", negated: true, evidenceQuote: "..." }.
+15. Capture explicit doctor advice/follow-up instructions (e.g. "aaram karo", "paani zyada piyo", "3 din baad dikhana") in followUp.
 
 Return ONLY valid JSON matching this exact structure (EVERY array element MUST be an object, NEVER a plain string):
 {

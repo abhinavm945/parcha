@@ -42,4 +42,22 @@ describe("LLM raw JSON normalizer", () => {
       expect(parsed.data.newPrescriptions[0].speaker).toBe("doctor");
     }
   });
+
+  it("deduplicates symptoms against chiefComplaints and extracts spoken strength from brand name only when numeric", () => {
+    const raw = {
+      chiefComplaints: [{ label: "Fever", value: "Since last night" }],
+      symptoms: [{ label: "Fever", value: null }, { label: "Cough", value: null }],
+      newPrescriptions: [
+        { brand: "Dolo 650", strength: null },
+        { brand: "Azithral", strength: null },
+      ],
+    };
+
+    const normalized = normalizeRawEncounterJson(raw);
+    expect(normalized.chiefComplaints).toHaveLength(1);
+    expect(normalized.symptoms).toHaveLength(1);
+    expect(normalized.symptoms[0].label).toBe("Cough");
+    expect(normalized.newPrescriptions[0].strength).toBe("650 mg");
+    expect(normalized.newPrescriptions[1].strength).toBeNull();
+  });
 });

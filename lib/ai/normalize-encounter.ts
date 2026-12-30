@@ -153,14 +153,27 @@ function normalizeMedList(
         ? obj.classification
         : defaultClass;
 
+    const brand =
+      typeof obj.brand === "string" && obj.brand.trim() ? obj.brand.trim() : null;
+    let strength =
+      typeof obj.strength === "string" && obj.strength.trim()
+        ? obj.strength.trim()
+        : null;
+
+    // If strength was spoken directly inside the brand name (e.g. "Dolo 650", "Augmentin 625"),
+    // extract it without inventing anything for bare brand names (e.g. "Azithral").
+    if (!strength && brand) {
+      const m = brand.match(/\b(\d+(?:\.\d+)?)\s*(mg|mcg|g|gm|ml|iu)?\b$/i);
+      if (m) {
+        strength = `${m[1]} ${m[2] ? m[2].toLowerCase() : "mg"}`;
+      }
+    }
+
     result.push({
       id: typeof obj.id === "string" && obj.id.trim() ? obj.id : `${prefix}-${idx + 1}`,
-      brand: typeof obj.brand === "string" && obj.brand.trim() ? obj.brand.trim() : null,
+      brand,
       ingredients,
-      strength:
-        typeof obj.strength === "string" && obj.strength.trim()
-          ? obj.strength.trim()
-          : null,
+      strength,
       dosage:
         typeof obj.dosage === "string" && obj.dosage.trim() ? obj.dosage.trim() : null,
       route: typeof obj.route === "string" && obj.route.trim() ? obj.route.trim() : "Oral",
@@ -238,9 +251,15 @@ export function normalizeRawEncounterJson(raw: unknown): ClinicalEncounter {
       )
     : [];
 
+  const chiefComplaints = normalizeFactList(obj.chiefComplaints, "cc", true);
+  const ccLabels = new Set(chiefComplaints.map((c) => c.label.toLowerCase()));
+  const symptoms = normalizeFactList(obj.symptoms, "sym", true).filter(
+    (s) => !ccLabels.has(s.label.toLowerCase())
+  );
+
   return {
-    chiefComplaints: normalizeFactList(obj.chiefComplaints, "cc", true),
-    symptoms: normalizeFactList(obj.symptoms, "sym", true),
+    chiefComplaints,
+    symptoms,
     vitals: normalizeFactList(obj.vitals, "vit", true),
     allergies,
     previousMedications: normalizeMedList(

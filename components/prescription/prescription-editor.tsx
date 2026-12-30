@@ -542,15 +542,23 @@ export function PrescriptionEditor({
             {isApproved ? (
               <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
                 <CheckCircle2 className="h-4 w-4" />
-                Parcha approved by doctor. Patient slip & print ready.
+                Parcha approved by doctor. Patient slip &amp; print ready.
               </span>
             ) : safety.canApprove ? (
               <span className="text-slate-700">
-                Safety checks clear. Review and click <strong>Approve & Sign Parcha</strong>.
+                Safety checks clear. Review and click <strong>Approve &amp; Sign Parcha</strong>.
+              </span>
+            ) : safety.blockers.some((b) => !b.resolved) ? (
+              <span className="font-medium text-rose-700">
+                Approval locked: resolve allergy blocker(s) before approving.
+              </span>
+            ) : safety.missingFields.length > 0 ? (
+              <span className="font-medium text-amber-800">
+                Approval locked: complete missing medication fields first.
               </span>
             ) : (
-              <span className="font-medium text-rose-700">
-                Approval locked: resolve all allergy blockers and complete missing fields first.
+              <span className="text-slate-500">
+                Add at least one complaint, prescription, investigation, or follow-up to approve.
               </span>
             )}
           </div>
